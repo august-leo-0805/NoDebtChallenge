@@ -18,10 +18,12 @@ public class UIManager : MonoBehaviour
     public Button doYoonRouteButton;
     public Button seoYeonRouteButton;
 
-    [Header("--- Main Game UI  ---")]
+    [Header("--- Main Game UI ---")]
     public Image bgImage;
     public Image characterImage;
+    public Image propImage;
     public TextMeshProUGUI scenarioText;
+    public Button nextDialogueButton;
     public Transform choiceButtonContainer;
     public GameObject choiceButtonPrefab;
 
@@ -33,7 +35,10 @@ public class UIManager : MonoBehaviour
 
     [Header("--- Wrong Reason Popup UI ---")]
     public GameObject choicePanel;
+    public GameObject reasonArea;
     public TextMeshProUGUI wrongReasonText;
+    public Button nextPageButton;
+    public GameObject hintArea;
     public TextMeshProUGUI hintText;
     public Button closePopupButton;
 
@@ -45,6 +50,10 @@ public class UIManager : MonoBehaviour
     public Button gameStartButton;
     public Button gameQuitButton;
 
+    // 현재 턴의 문장 진행 상태 추적용
+    List<string> currentLines;
+    int currentLineIndex = 0;
+    bool isShowingKnowledge = false;
     void Awake()
     {
         if (Instance == null) { Instance = this; }
@@ -53,11 +62,13 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
-        if (gameStartButton != null) { gameStartButton.onClick.AddListener(() => GameManager.Instance.ReturnToRouteSelect()); }
-        if (doYoonRouteButton != null) { doYoonRouteButton.onClick.AddListener(() => GameManager.Instance.SelectDoYoonRoute()); }
-        if (seoYeonRouteButton != null) { seoYeonRouteButton.onClick.AddListener(() => GameManager.Instance.SelectSeoYeonRoute()); }
-        if (closePopupButton != null) { closePopupButton.onClick.AddListener(HideWrongFeedbackPopup); }
-        if (restartButton != null) { restartButton.onClick.AddListener(() => GameManager.Instance.ReturnToRouteSelect()); }
+        gameStartButton.onClick.AddListener(() => GameManager.Instance.ReturnToRouteSelect());
+        doYoonRouteButton.onClick.AddListener(() => GameManager.Instance.SelectDoYoonRoute());
+        seoYeonRouteButton.onClick.AddListener(() => GameManager.Instance.SelectSeoYeonRoute());
+        nextPageButton.onClick.AddListener(ShowHintText);
+        closePopupButton.onClick.AddListener(HideWrongFeedbackPopup);
+        restartButton.onClick.AddListener(() => GameManager.Instance.ReturnToRouteSelect());
+        nextDialogueButton.onClick.AddListener(OnClickNextDialogue);
     }
 
     public void ShowGameStartPanel()
@@ -89,6 +100,8 @@ public class UIManager : MonoBehaviour
 
     public void UpdateTurnUI(TurnData data)
     {
+        isShowingKnowledge = false; // 새 턴 시작 시 일반 대사 모드로 초기화
+
         if (data.bgImage != null)
         {
             bgImage.sprite = data.bgImage;
@@ -102,19 +115,90 @@ public class UIManager : MonoBehaviour
         }
         else { characterImage.gameObject.SetActive(false); }
 
-        scenarioText.text = data.scenarioText;
+        if (propImage != null)
+        {
+            if (data.propSprite != null)
+            {
+                propImage.sprite = data.propSprite;
+                propImage.gameObject.SetActive(true);
+            }
+            else { propImage.gameObject.SetActive(false); }
+        }
 
         ClearChoiceButtons();
-        CreateChoiceButtons(data.choices);
+        if (data.choices != null && data.choices.Count > 0)
+        {
+            CreateChoiceButtons(data.choices);
+        }
+        choicePanel.SetActive(false);
+
+        currentLines = data.scenarioLines;
+        currentLineIndex = 0;
+
+        if (currentLines != null && currentLines.Count > 0)
+        {
+            scenarioText.gameObject.SetActive(true);
+            scenarioText.text = currentLines[0];
+            nextDialogueButton.gameObject.SetActive(true);
+        }
+        else
+        {
+            scenarioText.gameObject.SetActive(false);
+            nextDialogueButton.gameObject.SetActive(false);
+
+            if (data.choices != null && data.choices.Count > 0)
+                choicePanel.SetActive(true);
+            else
+                GameManager.Instance.NextTurn();
+        }
+
         UpdateStatUI();
+    }
+
+    // 정답 후 '알아두기' 문장들을 시나리오 텍스트 창에서 이어서 재생
+    public void PlayExtraLines(List<string> extraLines)
+    {
+        choicePanel.SetActive(false);
+        ClearChoiceButtons();
+
+        currentLines = extraLines;
+        currentLineIndex = 0;
+
+        scenarioText.gameObject.SetActive(true);
+        scenarioText.text = currentLines[0];
+        nextDialogueButton.gameObject.SetActive(true);
+    }
+
+    public void OnClickNextDialogue()
+    {
+        currentLineIndex++;
+
+        if (currentLines != null && currentLineIndex < currentLines.Count)
+        {
+            scenarioText.text = currentLines[currentLineIndex];
+        }
+        else
+        {
+            nextDialogueButton.gameObject.SetActive(false);
+
+            if (choiceButtonContainer.childCount > 0)
+            {
+                scenarioText.gameObject.SetActive(false); // 선택지 나올 때 텍스트 끄기
+                choicePanel.SetActive(true);
+            }
+            else
+            {
+                GameManager.Instance.NextTurn();
+            }
+        }
     }
 
     public void UpdateStatUI()
     {
         if (GameManager.Instance == null) { return; }
 
-        creditText.text = $"신용점수: {GameManager.Instance.creditScore}";
-        balanceText.text = $"잔고: {GameManager.Instance.balance:N0}원";
+        creditText.text = $"신용점수: {GameManager.Instance.creditScore}"; // 진행도
+        balanceText.text = $"잔고: {GameManager.Instance.balance:N0}원"; // 
         mentalText.text = $"멘탈: {GameManager.Instance.mental}";
         favorabilityText.text = $"호감도: {GameManager.Instance.favorability}";
     }
@@ -150,6 +234,20 @@ public class UIManager : MonoBehaviour
         hintText.text = $"<color=#FFDD55><b>[힌트]</b></color>\n{hint}";
 
         feedbackPopupPanel.SetActive(true);
+
+        reasonArea.SetActive(true);
+        hintArea.SetActive(false);
+
+        nextPageButton.gameObject.SetActive(true);
+    }
+
+    public void ShowHintText()
+    {
+        hintArea.SetActive(true);
+        reasonArea.SetActive(false);
+
+        // 만약 '페이지 전환'처럼 오답 이유를 없애고 힌트만 보여주고 싶다면 아래 줄의 주석을 해제하세요.
+        // if (reasonArea != null) reasonArea.SetActive(false);
     }
 
     public void HideWrongFeedbackPopup()

@@ -13,7 +13,12 @@ MonoBehaviour:
   m_Name: Route_DoYoon
   m_EditorClassIdentifier: Assembly-CSharp::RouteData
   routeName: DoYoon
+  initialCreditScore: 0
+  initialBalance: 0
+  initialMental: 0
+  initialFavorability: 0
   turnList:
+  - {fileID: 11400000, guid: f8e469ae27f064cfb87a4881f2c346a1, type: 2}
   - {fileID: 11400000, guid: 3a05aa328dfe74cbcae4c263bf98f930, type: 2}
   - {fileID: 11400000, guid: 78ce6b367936d42668ff5e11125d1738, type: 2}
   - {fileID: 11400000, guid: cf01ed987ff59460b80fa995d537923c, type: 2}

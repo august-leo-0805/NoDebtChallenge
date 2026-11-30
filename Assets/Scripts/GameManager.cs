@@ -78,10 +78,9 @@ public class GameManager : MonoBehaviour
     // 선택지 선택 시 처리
     public void OnSelectChoice(ChoiceData choice)
     {
-        // 정답: 스탯 변동 반영 후 다음 턴 진행
-        // 오답: 오답 팝업 출력 (동일 턴 재선택)  
         if (choice.isCorrect)
         {
+            // 1. 스탯 변동 반영
             creditScore += choice.creditChange;
             balance += choice.balanceChange;
             mental += choice.mentalChange;
@@ -89,10 +88,19 @@ public class GameManager : MonoBehaviour
 
             UIManager.Instance.UpdateStatUI();
 
-            currentTurnIndex++;
-            LoadTurn(currentTurnIndex);
+            // 2. 현재 턴에 추가 텍스트가 있는지 확인
+            TurnData currentTurn = GetCurrentTurnData();
+            if (currentTurn != null && currentTurn.aftermathLines != null && currentTurn.aftermathLines.Count > 0)
+            {
+                // 추가 텍스트를 시나리오 창에 이어서 출력
+                UIManager.Instance.PlayExtraLines(currentTurn.aftermathLines);
+            }
+            else { NextTurn(); }
         }
-        else { UIManager.Instance.ShowWrongFeedbackPopup(choice.wrongReason, choice.hintText); }
+        else
+        {
+            UIManager.Instance.ShowWrongFeedbackPopup(choice.wrongReason, choice.hintText);
+        }
     }
 
     void ShowEnding()
@@ -112,5 +120,18 @@ public class GameManager : MonoBehaviour
         currentRoute = null;
         currentTurnIndex = 0;
         UIManager.Instance.ShowRouteSelectPanel();
+    }
+
+    public TurnData GetCurrentTurnData()
+    {
+        if (currentRoute != null && currentTurnIndex < currentRoute.turnList.Count) { return currentRoute.turnList[currentTurnIndex]; }
+
+        return null;
+    }
+
+    public void NextTurn()
+    {
+        currentTurnIndex++;
+        LoadTurn(currentTurnIndex);
     }
 }

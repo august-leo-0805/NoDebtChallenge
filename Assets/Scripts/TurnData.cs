@@ -7,9 +7,14 @@ public class TurnData : ScriptableObject
     public int turnNumber;
     public Sprite bgImage;
     public Sprite characterSprite;
+    public Sprite propSprite;
 
-    [TextArea(3, 6)]
-    public string scenarioText;
+    [TextArea(2, 5)]
+    public List<string> scenarioLines;
 
     public List<ChoiceData> choices;
+
+    [Header("정답 후 시나리오 창에 이어 나올 추가 텍스트")]
+    [TextArea(2, 5)]
+    public List<string> aftermathLines;
 }
