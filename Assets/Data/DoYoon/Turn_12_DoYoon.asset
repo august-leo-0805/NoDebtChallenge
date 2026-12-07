@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: Turn_12_DoYoon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
   turnNumber: 12
-  bgImage: {fileID: -1955448553306655712, guid: 05fccc6ba7da1436e9246f7aa840047d, type: 3}
-  characterSprite: {fileID: -6284777970593738257, guid: cc7e90f9f51b74ed1be16df0c0df0789, type: 3}
-  propSprite: {fileID: 0}
+  bgImage:
+  - {fileID: -6366464832605991461, guid: eceb673d352c54752b2928cef9fed653, type: 3}
+  characterSprite:
+  - {fileID: 1288507033331230888, guid: cadf0bc970de94f118e072175847a816, type: 3}
+  propSprite: []
   scenarioLines:
   - "\uC815\uD558\uC724: \"\uC774\uBC88\uC5D4 \uC758\uC9C0 \uB9D0\uACE0 \uC2DC\uC2A4\uD15C\uC73C\uB85C \uB9C9\uC790.\""
-  afterChoice: []
   choices:
   - choiceText: "\uC2E0\uC6A9\uCE74\uB4DC\uB97C \uAC00\uC704\uB85C \uC790\uB974\uACE0 \uD574\uC9C0\uD55C\uB2E4. \uB2E4\uC2DC\uB294 \uC548 \uC4F4\uB2E4."
     isCorrect: 0
-    youMustKnow: 
     wrongReason: "\uAE30\uBD84\uC740 \uD6C4\uB828\uD558\uC9C0\uB9CC, \uAE08\uC735 \uAC70\uB798 \uC774\uB825\uC774 \uB108\uBB34 \uC5C6\uC73C\uBA74 \uB098\uC911\uC5D0 \uC2E0\uC6A9\uD3C9\uAC00\uC5D0\uC11C \uBD88\uB9AC\uD560 \uC218 \uC788\uC5B4\uC694. \uBB38\uC81C\uB294 \uCE74\uB4DC \uC790\uCCB4\uAC00 \uC544\uB2C8\uB77C \uC4F0\uB294 \uBC29\uC2DD\uC774\uC5D0\uC694."
     hintText: "\uC791\uAC8C \uC4F0\uACE0 \uAF2C\uBC15\uAF2C\uBC15 \uC644\uB0A9\uD558\uB294 \uAE30\uB85D\uC740 \uC624\uD788\uB824 \uC2E0\uC6A9\uC5D0 \uB3C4\uC6C0\uC774 \uB3FC\uC694."
     creditChange: 0
@@ -31,7 +31,6 @@ MonoBehaviour:
     favorabilityChange: 0
   - choiceText: "\uC0DD\uD65C\uBE44\uB294 \uCCB4\uD06C\uCE74\uB4DC\uB85C \uBC14\uAFB8\uACE0, \uC2E0\uC6A9\uCE74\uB4DC\uB294 \uAD50\uD1B5\uBE44 \uAC19\uC740 \uC18C\uC561 \uACE0\uC815\uBE44\uB9CC \uC4F0\uACE0 \uB9E4\uB2EC \uC644\uB0A9\uD55C\uB2E4. \uC6D4\uAE09\uB0A0 \uC800\uCD95\uC774 \uBA3C\uC800 \uBE60\uC9C0\uAC8C \uC790\uB3D9\uC774\uCCB4\uB97C \uAC74\uB2E4."
     isCorrect: 1
-    youMustKnow: 
     wrongReason: 
     hintText: 
     creditChange: 0
@@ -40,10 +39,10 @@ MonoBehaviour:
     favorabilityChange: 0
   - choiceText: "\uAC00\uACC4\uBD80 \uC571\uB9CC \uAE54\uC544 \uB454\uB2E4."
     isCorrect: 0
-    youMustKnow: 
     wrongReason: "\uAE30\uB85D\uB9CC\uC73C\uB85C\uB294 \uC9C0\uCD9C\uC774 \uC904\uC9C0 \uC54A\uC544\uC694. \uB3C8\uC774 \uC4F0\uC774\uAE30 \uC804\uC5D0 \uB9C9\uB294 \uAD6C\uC870\uAC00 \uD544\uC694\uD574\uC694."
     hintText: "'\uC800\uCD95 \uBA3C\uC800, \uC18C\uBE44 \uB098\uC911'\uC774 \uC790\uB3D9\uC73C\uB85C \uB418\uAC8C \uD574 \uBCF4\uC138\uC694."
     creditChange: 0
     balanceChange: 0
     mentalChange: 0
     favorabilityChange: 0
+  aftermathLines: []

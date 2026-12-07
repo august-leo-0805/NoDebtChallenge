@@ -50,10 +50,11 @@ public class UIManager : MonoBehaviour
     public Button gameStartButton;
     public Button gameQuitButton;
 
-    // 현재 턴의 문장 진행 상태 추적용
+    // 현재 턴의 데이터 및 문장 진행 상태 추적용
+    TurnData currentTurnData;
     List<string> currentLines;
     int currentLineIndex = 0;
-    bool isShowingKnowledge = false;
+
     void Awake()
     {
         if (Instance == null) { Instance = this; }
@@ -100,30 +101,7 @@ public class UIManager : MonoBehaviour
 
     public void UpdateTurnUI(TurnData data)
     {
-        isShowingKnowledge = false; // 새 턴 시작 시 일반 대사 모드로 초기화
-
-        if (data.bgImage != null)
-        {
-            bgImage.sprite = data.bgImage;
-            bgImage.gameObject.SetActive(true);
-        }
-
-        if (data.characterSprite != null)
-        {
-            characterImage.sprite = data.characterSprite;
-            characterImage.gameObject.SetActive(true);
-        }
-        else { characterImage.gameObject.SetActive(false); }
-
-        if (propImage != null)
-        {
-            if (data.propSprite != null)
-            {
-                propImage.sprite = data.propSprite;
-                propImage.gameObject.SetActive(true);
-            }
-            else { propImage.gameObject.SetActive(false); }
-        }
+        currentTurnData = data;
 
         ClearChoiceButtons();
         if (data.choices != null && data.choices.Count > 0)
@@ -139,12 +117,14 @@ public class UIManager : MonoBehaviour
         {
             scenarioText.gameObject.SetActive(true);
             scenarioText.text = currentLines[0];
+            UpdateVisualsForLine(0); // 0번 인덱스에 맞춰 배경·캐릭터·프랍 출력
             nextDialogueButton.gameObject.SetActive(true);
         }
         else
         {
             scenarioText.gameObject.SetActive(false);
             nextDialogueButton.gameObject.SetActive(false);
+            UpdateVisualsForLine(0);
 
             if (data.choices != null && data.choices.Count > 0)
                 choicePanel.SetActive(true);
@@ -155,7 +135,55 @@ public class UIManager : MonoBehaviour
         UpdateStatUI();
     }
 
-    // 정답 후 '알아두기' 문장들을 시나리오 텍스트 창에서 이어서 재생
+    // 인덱스에 맞춰 배경, 캐릭터, 프랍 스프라이트를 동시 갱신
+    private void UpdateVisualsForLine(int index)
+    {
+        if (currentTurnData == null) return;
+
+        // 1. 배경 스프라이트 갱신 (비어있는 인덱스는 이전 배경 유지)
+        if (bgImage != null)
+        {
+            if (currentTurnData.bgImage != null && index < currentTurnData.bgImage.Count && currentTurnData.bgImage[index] != null)
+            {
+                bgImage.sprite = currentTurnData.bgImage[index];
+                bgImage.gameObject.SetActive(true);
+            }
+            else if (index == 0)
+            {
+                bgImage.gameObject.SetActive(false);
+            }
+        }
+
+        // 2. 캐릭터 스프라이트 갱신
+        if (characterImage != null)
+        {
+            if (currentTurnData.characterSprite != null && index < currentTurnData.characterSprite.Count && currentTurnData.characterSprite[index] != null)
+            {
+                characterImage.sprite = currentTurnData.characterSprite[index];
+                characterImage.gameObject.SetActive(true);
+            }
+            else
+            {
+                characterImage.gameObject.SetActive(false);
+            }
+        }
+
+        // 3. 프랍 스프라이트 갱신
+        if (propImage != null)
+        {
+            if (currentTurnData.propSprite != null && index < currentTurnData.propSprite.Count && currentTurnData.propSprite[index] != null)
+            {
+                propImage.sprite = currentTurnData.propSprite[index];
+                propImage.gameObject.SetActive(true);
+            }
+            else
+            {
+                propImage.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    // 정답 후 '추가 텍스트(aftermathLines)' 재생
     public void PlayExtraLines(List<string> extraLines)
     {
         choicePanel.SetActive(false);
@@ -176,6 +204,12 @@ public class UIManager : MonoBehaviour
         if (currentLines != null && currentLineIndex < currentLines.Count)
         {
             scenarioText.text = currentLines[currentLineIndex];
+
+            // 일반 시나리오 진행 중일 때만 인덱스별 비주얼 갱신
+            if (choiceButtonContainer.childCount > 0 || (currentTurnData != null && (currentTurnData.choices == null || currentTurnData.choices.Count == 0)))
+            {
+                UpdateVisualsForLine(currentLineIndex);
+            }
         }
         else
         {
@@ -183,7 +217,7 @@ public class UIManager : MonoBehaviour
 
             if (choiceButtonContainer.childCount > 0)
             {
-                scenarioText.gameObject.SetActive(false); // 선택지 나올 때 텍스트 끄기
+                scenarioText.gameObject.SetActive(false);
                 choicePanel.SetActive(true);
             }
             else
@@ -197,8 +231,8 @@ public class UIManager : MonoBehaviour
     {
         if (GameManager.Instance == null) { return; }
 
-        creditText.text = $"신용점수: {GameManager.Instance.creditScore}"; // 진행도
-        balanceText.text = $"잔고: {GameManager.Instance.balance:N0}원"; // 
+        creditText.text = $"신용점수: {GameManager.Instance.creditScore}";
+        balanceText.text = $"잔고: {GameManager.Instance.balance:N0}원";
         mentalText.text = $"멘탈: {GameManager.Instance.mental}";
         favorabilityText.text = $"호감도: {GameManager.Instance.favorability}";
     }
@@ -245,9 +279,6 @@ public class UIManager : MonoBehaviour
     {
         hintArea.SetActive(true);
         reasonArea.SetActive(false);
-
-        // 만약 '페이지 전환'처럼 오답 이유를 없애고 힌트만 보여주고 싶다면 아래 줄의 주석을 해제하세요.
-        // if (reasonArea != null) reasonArea.SetActive(false);
     }
 
     public void HideWrongFeedbackPopup()

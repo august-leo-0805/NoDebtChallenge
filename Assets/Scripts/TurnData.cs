@@ -5,9 +5,9 @@ using UnityEngine;
 public class TurnData : ScriptableObject
 {
     public int turnNumber;
-    public Sprite bgImage;
-    public Sprite characterSprite;
-    public Sprite propSprite;
+    public List<Sprite> bgImage;
+    public List<Sprite> characterSprite;
+    public List<Sprite> propSprite;
 
     [TextArea(2, 5)]
     public List<string> scenarioLines;

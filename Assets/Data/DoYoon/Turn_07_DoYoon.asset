@@ -13,9 +13,14 @@ MonoBehaviour:
   m_Name: Turn_07_DoYoon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
   turnNumber: 7
-  bgImage: {fileID: -1955448553306655712, guid: 05fccc6ba7da1436e9246f7aa840047d, type: 3}
-  characterSprite: {fileID: -6284777970593738257, guid: cc7e90f9f51b74ed1be16df0c0df0789, type: 3}
-  propSprite: {fileID: 0}
+  bgImage:
+  - {fileID: 6626047541875694615, guid: 26a294305072e44a8a5a6b280e0c5954, type: 3}
+  characterSprite:
+  - {fileID: -9095005700465286298, guid: a4b98d756171e464a852504a22b3ada2, type: 3}
+  - {fileID: -9095005700465286298, guid: a4b98d756171e464a852504a22b3ada2, type: 3}
+  - {fileID: -9095005700465286298, guid: a4b98d756171e464a852504a22b3ada2, type: 3}
+  - {fileID: -9095005700465286298, guid: a4b98d756171e464a852504a22b3ada2, type: 3}
+  propSprite: []
   scenarioLines:
   - "\uC0C1\uB2F4\uC0AC: \"\uAE08\uC561\uC774 \uD06C\uC9C0 \uC54A\uC73C\uB2C8, \uC6B0\uC120 \uC5F0\uCCB4\uB97C \uC9E7\uAC8C \uB05D\uB0B4\uB294 \uAC8C \uAC00\uC7A5 \uC911\uC694\uD574\uC694. \uC5F0\uCCB4\uAC00 \uAE38\uC5B4\uC9C0\uBA74 \uC2E0\uC6A9\uC815\uBCF4\uC5D0 \uB0A8\uC544\uC694.\""
   - "\uACB0\uC81C\uC77C. 48\uB9CC \uC6D0\uC774 \uBAA8\uC790\uB780\uB2E4. \uAC8C\uC784 \uCEE4\uBBA4\uB2C8\uD2F0 \uCABD\uC9C0\uAC00 \uC628\uB2E4."

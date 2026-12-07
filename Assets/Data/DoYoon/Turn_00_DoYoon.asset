@@ -12,16 +12,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a14eeae9635942808ca09f43fc59ba9, type: 3}
   m_Name: Turn_00_DoYoon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
-  turnNumber: 1
-  bgImage: {fileID: -1955448553306655712, guid: 05fccc6ba7da1436e9246f7aa840047d, type: 3}
-  characterSprite: {fileID: -6284777970593738257, guid: cc7e90f9f51b74ed1be16df0c0df0789, type: 3}
-  propSprite: {fileID: 0}
+  turnNumber: 0
+  bgImage:
+  - {fileID: -6486412258369565616, guid: 9a9c77d16ec3e481cab43b32e539f4af, type: 3}
+  - {fileID: 0}
+  - {fileID: 22531812681555349, guid: dd73cc08b8f22449cb9e7e6665003e9b, type: 3}
+  - {fileID: 19124511493925754, guid: f95c4a91f5eb44215a91f58ee6406b7c, type: 3}
+  - {fileID: 0}
+  - {fileID: 6626047541875694615, guid: 26a294305072e44a8a5a6b280e0c5954, type: 3}
+  characterSprite:
+  - {fileID: 1425844256103800619, guid: ef8b1d1600ee549b6a8d917ecb93d106, type: 3}
+  - {fileID: 1425844256103800619, guid: ef8b1d1600ee549b6a8d917ecb93d106, type: 3}
+  - {fileID: 0}
+  - {fileID: 1425844256103800619, guid: ef8b1d1600ee549b6a8d917ecb93d106, type: 3}
+  - {fileID: 1425844256103800619, guid: ef8b1d1600ee549b6a8d917ecb93d106, type: 3}
+  - {fileID: 1425844256103800619, guid: ef8b1d1600ee549b6a8d917ecb93d106, type: 3}
+  propSprite:
+  - {fileID: 1511009558623805172, guid: 08573382b51194cc29be6219a5b07671, type: 3}
+  - {fileID: 1511009558623805172, guid: 08573382b51194cc29be6219a5b07671, type: 3}
+  - {fileID: 0}
+  - {fileID: 797265306180836512, guid: dcddc473d201f4f408adcdb6da6c15d8, type: 3}
+  - {fileID: 797265306180836512, guid: dcddc473d201f4f408adcdb6da6c15d8, type: 3}
+  - {fileID: -5831671223606680114, guid: 98ef93adfac414b91a488a7594f7ce62, type: 3}
   scenarioLines:
   - "\uAE40\uB3C4\uC724(22). \uC9C0\uBC29 \uC0AC\uB9BD\uB300 \uACBD\uC601\uD559\uACFC 3\uD559\uB144.\n\uD3B8\uC758\uC810 \uC57C\uAC04 \uC54C\uBC14\uB85C \uD55C \uB2EC\uC5D0 \uC57D 85\uB9CC \uC6D0\uC744 \uBC88\uB2E4."
   - "\uC791\uB144 \uAC00\uC744, \uC54C\uBC14 \uC18C\uB4DD\uC73C\uB85C \uCCAB \uC2E0\uC6A9\uCE74\uB4DC\uB97C \uB9CC\uB4E4\uC5C8\uB2E4. \uD55C\uB3C4\uB294 150\uB9CC \uC6D0."
-  - "\uAC8C\uC774\uBC0D \uB178\uD2B8\uBD81 168\uB9CC \uC6D0\uC744 12\uAC1C\uC6D4 \uD560\uBD80\uB85C \uAE01\uC790 \uCE74\uB4DC\uC0AC\uAC00 \uD55C\uB3C4\uB97C 300\uB9CC \uC6D0\uC73C\uB85C \uC62C\uB824\uC92C\uB2E4."
   - "\uAC8C\uC774\uBC0D \uB178\uD2B8\uBD81 168\uB9CC \uC6D0\uC744 12\uAC1C\uC6D4 \uD560\uBD80\uB85C \uAE01\uC790 \uCE74\uB4DC\uC0AC\uAC00 \uD55C\uB3C4\uB97C 300\uB9CC \uC6D0\uC73C\uB85C \uC62C\uB824\uC92C\uB2E4."
   - "\uACA8\uC6B8\uC5D4 \uCE5C\uAD6C \uB137\uACFC \uC81C\uC8FC\uB3C4 \uC5EC\uD589. \uC219\uC18C\xB7\uB80C\uD130\uCE74 64\uB9CC \uC6D0\uC744 \"\uB098\uC911\uC5D0 N\uBE75\uD558\uC790\"\uBA70 \uD63C\uC790 \uACB0\uC81C\uD588\uB2E4. \uB3CC\uB824\uBC1B\uC740 \uAC74 16\uB9CC \uC6D0\uBFD0."
   - "\uC220\uC790\uB9AC \uACC4\uC0B0\uB3C4 \"\uD3EC\uC778\uD2B8 \uC313\uC774\uB2C8\uAE4C\"\uB77C\uBA70 \uB298 \uB3C4\uC724\uC758 \uCE74\uB4DC\uC600\uB2E4."
   - "\uADF8\uB9AC\uACE0 3\uC6D4, \uCCAB '\uC9C4\uC9DC' \uBA85\uC138\uC11C\uAC00 \uB3C4\uCC29\uD588\uB2E4."
   choices: []
+  aftermathLines: []

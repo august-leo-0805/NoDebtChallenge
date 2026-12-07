@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: Turn_11_DoYoon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
   turnNumber: 11
-  bgImage: {fileID: -1955448553306655712, guid: 05fccc6ba7da1436e9246f7aa840047d, type: 3}
-  characterSprite: {fileID: -6284777970593738257, guid: cc7e90f9f51b74ed1be16df0c0df0789, type: 3}
-  propSprite: {fileID: 0}
+  bgImage:
+  - {fileID: 6626047541875694615, guid: 26a294305072e44a8a5a6b280e0c5954, type: 3}
+  characterSprite:
+  - {fileID: -6374144750644874681, guid: f50d34c540db54a1e8ce3b96819b80d5, type: 3}
+  propSprite: []
   scenarioLines:
   - "\uACFC \uC120\uBC30: \"\uBE5A \uAC1A\uC744 \uAC70\uBA74 \uCC28\uB77C\uB9AC \uC99D\uAD8C\uC0AC \uC2E0\uC6A9\uC73C\uB85C \uB808\uBC84\uB9AC\uC9C0 \uD55C\uBC88 \uD0DC\uC6CC. \uC694\uC998 \uC7A5 \uC88B\uC796\uC544.\""
-  afterChoice: []
   choices:
   - choiceText: "\uBD80\uBAA8\uB2D8\uAED8 \uBE4C\uB9B0 \uB3C8 \uC77C\uBD80\uB85C \uC2E0\uC6A9\uAC70\uB798\uB97C \uD574\uBCF8\uB2E4."
     isCorrect: 0
-    youMustKnow: 
     wrongReason: "\uC2E0\uC6A9\uAC70\uB798\uB294 \uC8FC\uAC00\uAC00 \uB5A8\uC5B4\uC838 \uB2F4\uBCF4 \uBE44\uC728\uC774 \uB0AE\uC544\uC9C0\uBA74 '\uBC18\uB300\uB9E4\uB9E4'\uB85C \uAC15\uC81C \uCCAD\uC0B0\uB3FC\uC694. \uC18C\uB4DD \uAE30\uBC18\uC774 \uC57D\uD55C 20\uB300\uC77C\uC218\uB85D \uC190\uC2E4\uC774 \uCE58\uBA85\uC801\uC774\uC5D0\uC694. 20\uB300 \uC2E0\uC6A9\uC735\uC790 \uC794\uACE0\uAC00 1\uB144 \uC0C8 \uC57D 2.2\uBC30\uB85C \uB298\uC5C8\uB2E4\uB294 \uAD6D\uC815\uAC10\uC0AC \uC790\uB8CC\uAC00 \uACBD\uACE0\uC74C\uC744 \uC6B8\uB838\uC8E0."
     hintText: "\uD655\uC2E4\uD55C \uC218\uC775\uB960\uC740 '\uAC1A\uC544\uC11C \uC5C6\uC5B4\uC9C0\uB294 \uC774\uC790'\uC608\uC694."
     creditChange: 0
@@ -31,10 +31,10 @@ MonoBehaviour:
     favorabilityChange: 0
   - choiceText: "\uAC70\uC808\uD55C\uB2E4. \uBE5A\uC774 \uB0A8\uC544 \uC788\uB294 \uB3D9\uC548\uC740 \uD22C\uC790\uBCF4\uB2E4 \uC0C1\uD658\uC774 \uBA3C\uC800\uB2E4."
     isCorrect: 1
-    youMustKnow: 
     wrongReason: 
     hintText: 
     creditChange: 0
     balanceChange: 0
     mentalChange: 0
     favorabilityChange: 0
+  aftermathLines: []

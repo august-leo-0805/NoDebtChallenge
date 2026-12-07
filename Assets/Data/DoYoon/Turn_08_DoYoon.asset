@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: Turn_08_DoYoon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
   turnNumber: 8
-  bgImage: {fileID: -1955448553306655712, guid: 05fccc6ba7da1436e9246f7aa840047d, type: 3}
-  characterSprite: {fileID: -6284777970593738257, guid: cc7e90f9f51b74ed1be16df0c0df0789, type: 3}
-  propSprite: {fileID: 0}
+  bgImage:
+  - {fileID: 6626047541875694615, guid: 26a294305072e44a8a5a6b280e0c5954, type: 3}
+  characterSprite:
+  - {fileID: 9023320961888434380, guid: db8d9d08404944fadbcd583028de9b89, type: 3}
+  - {fileID: 9023320961888434380, guid: db8d9d08404944fadbcd583028de9b89, type: 3}
+  propSprite: []
   scenarioLines:
   - "\uC5F0\uCCB4 3\uC77C\uC9F8. \uBAA8\uB974\uB294 \uBC88\uD638\uB85C \uC804\uD654\uAC00 \uACC4\uC18D \uC628\uB2E4. \uCE74\uB4DC\uC0AC \uC5F0\uCCB4 \uC548\uB0B4\uB2E4."
   - "\uB3C4\uC724: \"\uBC1B\uAE30 \uC2EB\uB2E4\u2026 \uADF8\uB0E5 \uBAA8\uB978 \uCC99\uD560\uAE4C?\""

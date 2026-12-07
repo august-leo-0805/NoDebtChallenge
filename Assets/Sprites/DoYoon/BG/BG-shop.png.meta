@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: cc7e90f9f51b74ed1be16df0c0df0789
+guid: 9a9c77d16ec3e481cab43b32e539f4af
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6284777970593738257
-    second: Bein_0
+      213: -6486412258369565616
+    second: BG-shop_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,23 +102,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Bein_0
+      name: BG-shop_0
       rect:
         serializedVersion: 2
-        x: 30
+        x: 0
         y: 0
-        width: 642
-        height: 785
+        width: 1920
+        height: 1080
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fe15f82ebbbf7c8a0800000000000000
-      internalID: -6284777970593738257
+      spriteID: 05c8421ea62abf5a0800000000000000
+      internalID: -6486412258369565616
       vertices: []
       indices: 
       edges: []
@@ -127,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 2a4bb9dacfb97429288b0ec2b38a51c3
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Bein_0: -6284777970593738257
+      BG-shop_0: -6486412258369565616
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

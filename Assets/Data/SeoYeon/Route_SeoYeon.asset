@@ -13,7 +13,12 @@ MonoBehaviour:
   m_Name: Route_SeoYeon
   m_EditorClassIdentifier: Assembly-CSharp::RouteData
   routeName: SeoYeon
+  initialCreditScore: 0
+  initialBalance: 0
+  initialMental: 0
+  initialFavorability: 0
   turnList:
+  - {fileID: 11400000, guid: e2cac3be5732740ccaad209d0c91d288, type: 2}
   - {fileID: 11400000, guid: 9970c6f2fff3949fda15347f0af0d8c6, type: 2}
   - {fileID: 11400000, guid: 1df3a4bd9d524492888d65265a01e498, type: 2}
   - {fileID: 11400000, guid: 2c7ee98354ef64198bf5f28121b520c8, type: 2}
