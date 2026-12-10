@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -26,6 +27,11 @@ public class UIManager : MonoBehaviour
     public Button nextDialogueButton;
     public Transform choiceButtonContainer;
     public GameObject choiceButtonPrefab;
+
+    [Header("--- Text Typing ---")]
+    public float typingSpeed = 0.04f;
+    Coroutine typingCoroutine;
+    bool isTyping = false;
 
     [Header("--- Gage Stat UI ---")]
     public TextMeshProUGUI creditText;
@@ -63,17 +69,18 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
-        gameStartButton.onClick.AddListener(() => GameManager.Instance.ReturnToRouteSelect());
-        doYoonRouteButton.onClick.AddListener(() => GameManager.Instance.SelectDoYoonRoute());
-        seoYeonRouteButton.onClick.AddListener(() => GameManager.Instance.SelectSeoYeonRoute());
-        nextPageButton.onClick.AddListener(ShowHintText);
-        closePopupButton.onClick.AddListener(HideWrongFeedbackPopup);
-        restartButton.onClick.AddListener(() => GameManager.Instance.ReturnToRouteSelect());
-        nextDialogueButton.onClick.AddListener(OnClickNextDialogue);
+        gameStartButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.ReturnToRouteSelect(); });
+        doYoonRouteButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.SelectDoYoonRoute(); });
+        seoYeonRouteButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.SelectSeoYeonRoute(); });
+        nextPageButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); ShowHintText(); });
+        closePopupButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); HideWrongFeedbackPopup(); });
+        restartButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.ReturnToRouteSelect(); });
+        nextDialogueButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); OnClickNextDialogue(); });
     }
 
     public void ShowGameStartPanel()
     {
+        StopTypingSafe();
         gameStartPanel.SetActive(true);
         routeSelectPanel.SetActive(false);
         gamePanel.SetActive(false);
@@ -83,6 +90,7 @@ public class UIManager : MonoBehaviour
 
     public void ShowRouteSelectPanel()
     {
+        StopTypingSafe();
         gameStartPanel.SetActive(false);
         routeSelectPanel.SetActive(true);
         gamePanel.SetActive(false);
@@ -103,6 +111,8 @@ public class UIManager : MonoBehaviour
     {
         currentTurnData = data;
 
+        if (data.turnBgm != null && AudioManager.Instance != null) { AudioManager.Instance.PlayBGM(data.turnBgm); }
+
         ClearChoiceButtons();
         if (data.choices != null && data.choices.Count > 0)
         {
@@ -116,12 +126,13 @@ public class UIManager : MonoBehaviour
         if (currentLines != null && currentLines.Count > 0)
         {
             scenarioText.gameObject.SetActive(true);
-            scenarioText.text = currentLines[0];
+            ShowLineWithTyping(currentLines[0]);
             UpdateVisualsForLine(0); // 0번 인덱스에 맞춰 배경·캐릭터·프랍 출력
             nextDialogueButton.gameObject.SetActive(true);
         }
         else
         {
+            StopTypingSafe();
             scenarioText.gameObject.SetActive(false);
             nextDialogueButton.gameObject.SetActive(false);
             UpdateVisualsForLine(0);
@@ -136,7 +147,7 @@ public class UIManager : MonoBehaviour
     }
 
     // 인덱스에 맞춰 배경, 캐릭터, 프랍 스프라이트를 동시 갱신
-    private void UpdateVisualsForLine(int index)
+    void UpdateVisualsForLine(int index)
     {
         if (currentTurnData == null) return;
 
@@ -193,19 +204,26 @@ public class UIManager : MonoBehaviour
         currentLineIndex = 0;
 
         scenarioText.gameObject.SetActive(true);
-        scenarioText.text = currentLines[0];
+        ShowLineWithTyping(currentLines[0]);
         nextDialogueButton.gameObject.SetActive(true);
     }
 
     public void OnClickNextDialogue()
     {
+        if (isTyping)
+        {
+            StopTypingSafe();
+            scenarioText.ForceMeshUpdate();
+            scenarioText.maxVisibleCharacters = scenarioText.textInfo.characterCount;
+            return;
+        }
+
         currentLineIndex++;
 
         if (currentLines != null && currentLineIndex < currentLines.Count)
         {
-            scenarioText.text = currentLines[currentLineIndex];
+            ShowLineWithTyping(currentLines[currentLineIndex]);
 
-            // 일반 시나리오 진행 중일 때만 인덱스별 비주얼 갱신
             if (choiceButtonContainer.childCount > 0 || (currentTurnData != null && (currentTurnData.choices == null || currentTurnData.choices.Count == 0)))
             {
                 UpdateVisualsForLine(currentLineIndex);
@@ -289,9 +307,65 @@ public class UIManager : MonoBehaviour
 
     public void ShowEndingUI()
     {
+        StopTypingSafe();
         choicePanel.SetActive(false);
         endingPanel.SetActive(true);
         string routeName = GameManager.Instance.currentRoute != null ? GameManager.Instance.currentRoute.routeName : "";
         endingTitleText.text = $"TRUE ENDING\n\n<{routeName} 클리어!>";
     }
+
+    #region Text Typing
+    // 문장을 타이핑 효과와 함께 출력하는 함수
+    void ShowLineWithTyping(string line)
+    {
+        StopTypingSafe();
+        typingCoroutine = StartCoroutine(TypeTextRoutine(line));
+    }
+
+    // 코루틴과 타이핑 사운드를 동시에 안전하게 정지
+    void StopTypingSafe()
+    {
+        if (typingCoroutine != null)
+        {
+            StopCoroutine(typingCoroutine);
+            typingCoroutine = null;
+        }
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopTypingLoop();
+        }
+        isTyping = false;
+    }
+
+    IEnumerator TypeTextRoutine(string line)
+    {
+        isTyping = true;
+        scenarioText.text = line;
+        scenarioText.maxVisibleCharacters = 0;
+
+        scenarioText.ForceMeshUpdate();
+        int totalVisibleCharacters = scenarioText.textInfo.characterCount;
+
+        // 타이핑 시작 시 연타 루프 재생
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StartTypingLoop();
+        }
+
+        for (int i = 1; i <= totalVisibleCharacters; i++)
+        {
+            scenarioText.maxVisibleCharacters = i;
+            yield return new WaitForSeconds(typingSpeed);
+        }
+
+        // 타이핑 완료 시 연타 루프 정지
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopTypingLoop();
+        }
+
+        isTyping = false;
+        typingCoroutine = null;
+    }
+    #endregion
 }

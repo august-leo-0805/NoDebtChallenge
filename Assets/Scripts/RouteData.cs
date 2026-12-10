@@ -6,6 +6,9 @@ public class RouteData : ScriptableObject
 {
     public string routeName;
 
+    [Header("Audio")]
+    public AudioClip routeBgm;
+
     [Header("Initial Data")]
     public int initialCreditScore;
     public int initialBalance;

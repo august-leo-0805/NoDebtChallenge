@@ -52,6 +52,7 @@ public class GameManager : MonoBehaviour
         favorability = route.initialFavorability;
 
         UIManager.Instance.ShowGamePanel();
+        AudioManager.Instance.PlayBGM(route.routeBgm);
         LoadTurn(currentTurnIndex);
     }
 
@@ -80,6 +81,8 @@ public class GameManager : MonoBehaviour
     {
         if (choice.isCorrect)
         {
+            AudioManager.Instance.PlayCorrect();
+
             // 1. 스탯 변동 반영
             creditScore += choice.creditChange;
             balance += choice.balanceChange;
@@ -99,6 +102,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+            AudioManager.Instance.PlayWrong();
             UIManager.Instance.ShowWrongFeedbackPopup(choice.wrongReason, choice.hintText);
         }
     }
@@ -112,6 +116,8 @@ public class GameManager : MonoBehaviour
     {
         currentRoute = null;
         currentTurnIndex = 0;
+
+        AudioManager.Instance.PlayBGM(AudioManager.Instance.titleBgm);
         UIManager.Instance.ShowGameStartPanel();
     }
 
@@ -119,6 +125,8 @@ public class GameManager : MonoBehaviour
     {
         currentRoute = null;
         currentTurnIndex = 0;
+
+        AudioManager.Instance.PlayBGM(AudioManager.Instance.titleBgm);
         UIManager.Instance.ShowRouteSelectPanel();
     }
 
