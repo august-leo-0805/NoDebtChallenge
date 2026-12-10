@@ -12,8 +12,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a14eeae9635942808ca09f43fc59ba9, type: 3}
   m_Name: Turn_17_SeoYeon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
-  turnNumber: 17
-  bgImage: {fileID: -1955448553306655712, guid: 05fccc6ba7da1436e9246f7aa840047d, type: 3}
-  characterSprite: {fileID: -3617929082802779389, guid: 6dd1fbf34af034e69a9171ce81a885c0, type: 3}
-  scenarioText: 
-  choices: []
+  turnNumber: 0
+  bgImage:
+  - {fileID: -2564619566193218763, guid: c8c73eb6201a94975929c83227ce7310, type: 3}
+  characterSprite:
+  - {fileID: 5039261351846232896, guid: b71f5c103f6aa413496850216bbb4c94, type: 3}
+  - {fileID: 5039261351846232896, guid: b71f5c103f6aa413496850216bbb4c94, type: 3}
+  propSprite: []
+  scenarioLines:
+  - "\uD559\uAD50 \uAE08\uC735\uAD50\uC721 \uD2B9\uAC15. \uC11C\uC5F0\uC774 \uBC1C\uD45C\uC790\uB85C \uC130\uB2E4."
+  - "\uB9C8\uC9C0\uB9C9 \uC2AC\uB77C\uC774\uB4DC\uC5D0 \uBB34\uC5C7\uC744 \uC801\uC744\uAE4C?"
+  choices:
+  - choiceText: "\"\uBA85\uD488\uC740 \uB098\uC058\uB2E4.\""
+    isCorrect: 0
+    wrongReason: "\uBB38\uC81C\uB294 \uAC00\uBC29\uC774 \uC544\uB2C8\uB77C, \uB3C8\uC774 \uC5C6\uC744 \uB54C \uC5B4\uB514\uC11C \uBE4C\uB9AC\uB290\uB0D0\uC600\uC5B4\uC694."
+    hintText: "\uCCAD\uC911\uC774 \uC624\uB298 \uC678\uC6CC \uAC00\uC57C \uD560 \uBC88\uD638 \uB450 \uAC1C\uB294?"
+    creditChange: 0
+    balanceChange: 0
+    mentalChange: 0
+    favorabilityChange: 0
+  - choiceText: "\"\uC0AC\uCC44 \uC4F0\uB294 \uC0AC\uB78C\uC740 \uC5B4\uB9AC\uC11D\uB2E4.\""
+    isCorrect: 0
+    wrongReason: "\uC218\uCE58\uC2EC\uC740 \uD53C\uD574\uC790\uB97C \uC228\uAC8C \uB9CC\uB4E4\uACE0, \uC228\uB294 \uC0AC\uB78C\uC77C\uC218\uB85D \uBD88\uBC95\uCD94\uC2EC\uC5D0 \uB354 \uC624\uB798 \uC2DC\uB2EC\uB824\uC694."
+    hintText: "\uC11C\uC5F0\uC744 \uAD6C\uD55C \uAC74 '\uBE44\uB09C'\uC774 \uC544\uB2C8\uB77C '\uB3C4\uC6C0\uC744 \uCCAD\uD55C \uC6A9\uAE30'\uC600\uC5B4\uC694."
+    creditChange: 0
+    balanceChange: 0
+    mentalChange: 0
+    favorabilityChange: 0
+  - choiceText: "\uAE09\uD560\uC218\uB85D \uAD11\uACE0 \uB9D0\uACE0 1397, \uB2F9\uD588\uB2E4\uBA74 \uD63C\uC790 \uB9D0\uACE0 1332.\\n\uB2F9\uC2E0\uC740 \uAC00\uD574\uC790\uAC00 \uC544\uB2C8\uB77C \uD53C\uD574\uC790\uC785\uB2C8\uB2E4."
+    isCorrect: 1
+    wrongReason: 
+    hintText: 
+    creditChange: 0
+    balanceChange: 0
+    mentalChange: 0
+    favorabilityChange: 0
+  aftermathLines: []

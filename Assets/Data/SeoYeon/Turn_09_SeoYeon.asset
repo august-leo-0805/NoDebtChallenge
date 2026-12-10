@@ -12,8 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a14eeae9635942808ca09f43fc59ba9, type: 3}
   m_Name: Turn_09_SeoYeon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
-  turnNumber: 9
-  bgImage: {fileID: -1955448553306655712, guid: 05fccc6ba7da1436e9246f7aa840047d, type: 3}
-  characterSprite: {fileID: -3617929082802779389, guid: 6dd1fbf34af034e69a9171ce81a885c0, type: 3}
-  scenarioText: 
-  choices: []
+  turnNumber: 0
+  bgImage:
+  - {fileID: 5350135763212627994, guid: ae3d5bfa433e644a3a7c3f5271bd7253, type: 3}
+  characterSprite:
+  - {fileID: -5296601559263863604, guid: 7a716248af8fb4945922b67b055f6fb3, type: 3}
+  - {fileID: -5296601559263863604, guid: 7a716248af8fb4945922b67b055f6fb3, type: 3}
+  propSprite: []
+  scenarioLines:
+  - "\uC8FC\uB9D0 \uC800\uB141, \uC5C4\uB9C8\uAC00 \uBB3B\uB294\uB2E4."
+  - "\"\uC11C\uC5F0\uC544, \uC694\uC998 \uC5BC\uAD74\uC774 \uC65C \uADF8\uB798?\""
+  choices:
+  - choiceText: "\"\uC544\uBB34 \uC77C \uC5C6\uC5B4.\" \uB05D\uAE4C\uC9C0 \uC228\uAE34\uB2E4."
+    isCorrect: 0
+    wrongReason: "\uC5C5\uC790\uB294 \uC774\uBBF8 \uC5C4\uB9C8 \uBC88\uD638\uB97C \uAC16\uACE0 \uC788\uC5B4\uC694. \uC5C4\uB9C8\uAC00 \uC544\uBB34\uAC83\uB3C4 \uBAA8\uB978 \uCC44 \uD611\uBC15 \uBB38\uC790\uB97C \uBC1B\uC73C\uBA74 \uAC81\uC5D0 \uC9C8\uB824 \uB3C8\uC744 \uBCF4\uB0BC \uC218\uB3C4 \uC788\uC5B4\uC694."
+    hintText: "\uAC00\uC871\uC744 \uC9C0\uD0A4\uB294 \uBC29\uBC95\uC740 \uBA3C\uC800 \uC54C\uB824\uC8FC\uB294 \uAC83\uC774\uC5D0\uC694."
+    creditChange: 0
+    balanceChange: 0
+    mentalChange: 0
+    favorabilityChange: 0
+  - choiceText: "\uC0AC\uC2E4\uB300\uB85C \uB9D0\uD558\uACE0, \uC2E0\uACE0\xB7\uB300\uB9AC\uC778 \uC120\uC784 \uC0C1\uD669\uACFC \uD639\uC2DC \uC62C \uC218 \uC788\uB294 \uC5F0\uB77D\uC5D0 \uB300\uC751\uD558\uB294 \uBC95\uC744 \uD568\uAED8 \uACF5\uC720\uD55C\uB2E4."
+    isCorrect: 1
+    wrongReason: 
+    hintText: 
+    creditChange: 0
+    balanceChange: 0
+    mentalChange: 0
+    favorabilityChange: 0
+  aftermathLines: []
