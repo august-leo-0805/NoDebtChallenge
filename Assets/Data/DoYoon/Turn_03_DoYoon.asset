@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a14eeae9635942808ca09f43fc59ba9, type: 3}
   m_Name: Turn_03_DoYoon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
-  turnNumber: 3
   bgImage:
   - {fileID: 6626047541875694615, guid: 26a294305072e44a8a5a6b280e0c5954, type: 3}
   characterSprite:
@@ -21,9 +20,10 @@ MonoBehaviour:
   - {fileID: -6374144750644874681, guid: f50d34c540db54a1e8ce3b96819b80d5, type: 3}
   propSprite: []
   scenarioLines:
-  - "\uACB0\uC81C\uC77C\uAE4C\uC9C0 5\uC77C. \uC5EC\uC804\uD788 21\uB9CC \uC6D0\uC774 \uBAA8\uC790\uB780\uB2E4."
+  - "\uACB0\uC81C\uC77C\uAE4C\uC9C0 5\uC77C.\\n\uC5EC\uC804\uD788 21\uB9CC \uC6D0\uC774 \uBAA8\uC790\uB780\uB2E4."
   - "\uAC19\uC740 \uACFC \uCE5C\uAD6C\uC758 \uBB38\uC790"
-  - "\uC804\uC724\uC218: \"\uC57C \uCF54\uC778 \uB2E8\uD0C0 \uD558\uB098\uB9CC \uD0C0\uBA74 21\uB9CC \uC6D0 \uAE08\uBC29\uC774\uC57C. \uB098 \uC5B4\uC81C 30 \uBC8C\uC5C8\uC74C \u314B\u314B\"\n"
+  - "[\uD654\uC74C:\uC804\uC724\uC218]\\n\uC57C \uCF54\uC778 \uB2E8\uD0C0 \uD558\uB098\uB9CC \uD0C0\uBA74 21\uB9CC \uC6D0 \uAE08\uBC29\uC774\uC57C.\\n\uB098 \uC5B4\uC81C 30 \uBC8C\uC5C8\uC74C \u314B\u314B"
+  turnBgm: {fileID: 0}
   choices:
   - choiceText: "\uCE5C\uAD6C \uB9D0\uB300\uB85C \uB0A8\uC740 41\uB9CC \uC6D0\uC73C\uB85C \uCF54\uC778 \uB2E8\uD0C0\uB97C \uD55C\uB2E4."
     isCorrect: 0
@@ -33,7 +33,7 @@ MonoBehaviour:
     balanceChange: 0
     mentalChange: 0
     favorabilityChange: 0
-  - choiceText: "\uC548 \uC4F0\uB294 \uBAA8\uB2C8\uD130\uB97C \uC911\uACE0\uB85C \uD314\uACE0, \uC8FC\uB9D0 \uB300\uD0C0 \uADFC\uBB34\uB97C \uC7A1\uB294\uB2E4."
+  - choiceText: "\uC548 \uC4F0\uB294 \uBAA8\uB2C8\uD130\uB97C \uC911\uACE0\uB85C \uD314\uACE0,\\n\uC8FC\uB9D0 \uB300\uD0C0 \uADFC\uBB34\uB97C \uC7A1\uB294\uB2E4."
     isCorrect: 1
     wrongReason: 
     hintText: 

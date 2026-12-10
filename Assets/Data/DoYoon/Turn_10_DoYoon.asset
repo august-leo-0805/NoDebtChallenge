@@ -12,27 +12,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a14eeae9635942808ca09f43fc59ba9, type: 3}
   m_Name: Turn_10_DoYoon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
-  turnNumber: 10
   bgImage:
   - {fileID: 3825269656060020009, guid: e3c0ecefa27c743aab4a451cee319727, type: 3}
   characterSprite:
   - {fileID: -5883951921825579010, guid: 3dc8b0c9a544a4218a949c1ac8de60ae, type: 3}
+  - {fileID: -5883951921825579010, guid: 3dc8b0c9a544a4218a949c1ac8de60ae, type: 3}
   propSprite: []
   scenarioLines:
-  - "\uC8FC\uB9D0, \uBCF8\uAC00 \uC2DD\uD0C1. \uC544\uBC84\uC9C0\uAC00 \uBB3B\uB294\uB2E4. \"\uADF8\uB798\uC11C, \uC5BC\uB9C8\uB098 \uB418\uB294\uB370?\""
+  - "\uC8FC\uB9D0, \uBCF8\uAC00 \uC2DD\uD0C1. \uC544\uBC84\uC9C0\uAC00 \uBB3B\uB294\uB2E4.\\n\"\uADF8\uB798\uC11C, \uC5BC\uB9C8\uB098 \uB418\uB294\uB370?\""
+  turnBgm: {fileID: 0}
   choices:
-  - choiceText: "\"\uADF8\uB0E5 \uC880 \uBAA8\uC790\uB77C\uC11C\uC694\u2026\" \uC561\uC218\uB294 \uC904\uC5EC\uC11C \uB9D0\uD55C\uB2E4."
-    isCorrect: 0
-    wrongReason: "\uC228\uAE34 \uAE08\uC561\uC740 \uACB0\uAD6D \uB2E4\uC2DC \uBB38\uC81C\uAC00 \uB3FC\uC694. \uB3C4\uC6C0\uC744 \uC8FC\uB294 \uC0AC\uB78C\uB3C4 \uC804\uCCB4 \uADF8\uB9BC\uC744 \uC54C\uC544\uC57C \uC81C\uB300\uB85C \uB3C4\uC6B8 \uC218 \uC788\uC5B4\uC694."
-    hintText: "\uC2E0\uB8B0\uB97C \uC5BB\uB294 \uAC74 '\uC0AC\uACFC'\uBCF4\uB2E4 '\uC22B\uC790\uC640 \uACC4\uD68D'\uC774\uC5D0\uC694."
+  - choiceText: "\uBA85\uC138\uC11C\xB7\uD560\uBD80 \uC794\uC561\xB7\uC218\uC785 \uACC4\uD68D\uC744 \uB2E4 \uBCF4\uC5EC\uC8FC\uACE0,\\n\uAC1A\uC744 \uB0A0\uC9DC\uB97C \uC801\uC740 \uC0C1\uD658 \uACC4\uD68D\uC744 \uB4DC\uB9B0\uB2E4."
+    isCorrect: 1
+    wrongReason: 
+    hintText: 
     creditChange: 0
     balanceChange: 0
     mentalChange: 0
     favorabilityChange: 0
-  - choiceText: "\uBA85\uC138\uC11C\xB7\uD560\uBD80 \uC794\uC561\xB7\uC218\uC785 \uACC4\uD68D\uC744 \uB2E4 \uBCF4\uC5EC\uC8FC\uACE0, \uAC1A\uC744 \uB0A0\uC9DC\uB97C \uC801\uC740 \uC0C1\uD658 \uACC4\uD68D\uC744 \uB4DC\uB9B0\uB2E4."
-    isCorrect: 1
-    wrongReason: 
-    hintText: 
+  - choiceText: "\"\uADF8\uB0E5 \uC880 \uBAA8\uC790\uB77C\uC11C\uC694\u2026\" \uC561\uC218\uB294 \uC904\uC5EC\uC11C \uB9D0\uD55C\uB2E4."
+    isCorrect: 0
+    wrongReason: "\uC228\uAE34 \uAE08\uC561\uC740 \uACB0\uAD6D \uB2E4\uC2DC \uBB38\uC81C\uAC00 \uB3FC\uC694. \uB3C4\uC6C0\uC744 \uC8FC\uB294 \uC0AC\uB78C\uB3C4 \uC804\uCCB4 \uADF8\uB9BC\uC744 \uC54C\uC544\uC57C \uC81C\uB300\uB85C \uB3C4\uC6B8 \uC218 \uC788\uC5B4\uC694."
+    hintText: "\uC2E0\uB8B0\uB97C \uC5BB\uB294 \uAC74 '\uC0AC\uACFC'\uBCF4\uB2E4 '\uC22B\uC790\uC640 \uACC4\uD68D'\uC774\uC5D0\uC694."
     creditChange: 0
     balanceChange: 0
     mentalChange: 0

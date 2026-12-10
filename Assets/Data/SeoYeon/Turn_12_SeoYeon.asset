@@ -12,14 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a14eeae9635942808ca09f43fc59ba9, type: 3}
   m_Name: Turn_12_SeoYeon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
-  turnNumber: 0
   bgImage:
   - {fileID: 8197047826604361390, guid: af8f21ff4e0ba4df1911fc52590c5776, type: 3}
-  characterSprite: []
+  characterSprite:
+  - {fileID: 3849621398174258019, guid: d071f3b2474f149e29eb3c3ceb27b0a2, type: 3}
+  - {fileID: 3849621398174258019, guid: d071f3b2474f149e29eb3c3ceb27b0a2, type: 3}
   propSprite: []
   scenarioLines:
   - "\uC0AC\uAC74\uC774 \uC815\uB9AC\uB418\uC5B4 \uAC00\uC9C0\uB9CC, \uB2E4\uC74C \uD559\uAE30 \uB4F1\uB85D\uAE08\uACFC \uC0DD\uD65C\uBE44\uAC00 \uAC71\uC815\uC774\uB2E4."
   - "\uC778\uC2A4\uD0C0\uC5D4 \uC5EC\uC804\uD788 \"\uB300\uD559\uC0DD \uB2F9\uC77C \uC18C\uC561\uB300\uCD9C\" \uAD11\uACE0\uAC00 \uB72C\uB2E4."
+  turnBgm: {fileID: 0}
   choices:
   - choiceText: "\uC774\uBC88\uC5D4 '\uC9C4\uC9DC \uC815\uC2DD \uC5C5\uCCB4' \uAC19\uC544 \uBCF4\uC774\uB294 \uACF3\uC744 \uACE0\uB978\uB2E4."
     isCorrect: 0

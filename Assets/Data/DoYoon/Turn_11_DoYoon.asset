@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a14eeae9635942808ca09f43fc59ba9, type: 3}
   m_Name: Turn_11_DoYoon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
-  turnNumber: 11
   bgImage:
   - {fileID: 6626047541875694615, guid: 26a294305072e44a8a5a6b280e0c5954, type: 3}
   characterSprite:
   - {fileID: -6374144750644874681, guid: f50d34c540db54a1e8ce3b96819b80d5, type: 3}
   propSprite: []
   scenarioLines:
-  - "\uACFC \uC120\uBC30: \"\uBE5A \uAC1A\uC744 \uAC70\uBA74 \uCC28\uB77C\uB9AC \uC99D\uAD8C\uC0AC \uC2E0\uC6A9\uC73C\uB85C \uB808\uBC84\uB9AC\uC9C0 \uD55C\uBC88 \uD0DC\uC6CC. \uC694\uC998 \uC7A5 \uC88B\uC796\uC544.\""
+  - "[X\uD1A1: \uACFC \uC120\uBC30]\\n\uBE5A \uAC1A\uC744 \uAC70\uBA74 \uCC28\uB77C\uB9AC \uC99D\uAD8C\uC0AC \uC2E0\uC6A9\uC73C\uB85C \uB808\uBC84\uB9AC\uC9C0 \uD55C\uBC88 \uD0DC\uC6CC.\\n\uC694\uC998 \uC7A5 \uC88B\uC796\uC544."
+  turnBgm: {fileID: 0}
   choices:
   - choiceText: "\uBD80\uBAA8\uB2D8\uAED8 \uBE4C\uB9B0 \uB3C8 \uC77C\uBD80\uB85C \uC2E0\uC6A9\uAC70\uB798\uB97C \uD574\uBCF8\uB2E4."
     isCorrect: 0

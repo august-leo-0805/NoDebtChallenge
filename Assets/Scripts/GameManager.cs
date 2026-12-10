@@ -130,6 +130,21 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.ShowRouteSelectPanel();
     }
 
+    public void ReStart()
+    {
+        if (currentRoute != null) { StartRoute(currentRoute); }
+        else { ReturnToRouteSelect(); }
+    }
+
+    public void GameQuit()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+
+    }
     public TurnData GetCurrentTurnData()
     {
         if (currentRoute != null && currentTurnIndex < currentRoute.turnList.Count) { return currentRoute.turnList[currentTurnIndex]; }

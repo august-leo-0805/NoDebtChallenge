@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a14eeae9635942808ca09f43fc59ba9, type: 3}
   m_Name: Turn_13_SeoYeon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
-  turnNumber: 0
   bgImage:
   - {fileID: 8197047826604361390, guid: af8f21ff4e0ba4df1911fc52590c5776, type: 3}
   characterSprite:
@@ -22,11 +21,12 @@ MonoBehaviour:
   scenarioLines:
   - "\uACE0\uB4F1\uD559\uC0DD \uB3D9\uC0DD \uC11C\uC9C4\uC774 \uCB48\uBF1B\uAC70\uB9B0\uB2E4."
   - "\"\uB204\uB098\u2026 \uCF58\uC11C\uD2B8 \uD2F0\uCF13 \uB54C\uBB38\uC5D0 SNS\uC5D0\uC11C '\uB300\uB9AC\uC785\uAE08'\uC73C\uB85C 10\uB9CC \uC6D0 \uBE4C\uB838\uB294\uB370, \uC77C\uC8FC\uC77C \uB4A4 13\uB9CC \uC6D0\uC5D0 \uD558\uB8E8 \uB2A6\uC73C\uBA74 '\uC9C0\uAC01\uBE44'\uAC00 \uBD99\uB294\uB300.\""
+  turnBgm: {fileID: 0}
   choices:
-  - choiceText: "\"\uB124\uAC00 \uC800\uC9C0\uB978 \uC77C\uC774\uB2C8 \uB124\uAC00 \uC54C\uC544\uC11C \uD574.\""
-    isCorrect: 0
-    wrongReason: "\uCCAD\uC18C\uB144 \uB300\uC0C1 \uACE0\uAE08\uB9AC \uB300\uB9AC\uC785\uAE08\uC740 \uBA85\uBC31\uD55C \uBD88\uBC95\uC0AC\uAE08\uC735 \uD53C\uD574\uC608\uC694. \uD63C\uC790 \uB450\uBA74 \uD611\uBC15\uC5D0 \uADF8\uB300\uB85C \uB178\uCD9C\uB3FC\uC694."
-    hintText: "\uC99D\uAC70 \u2192 \uBCF4\uD638\uC790 \u2192 \uC2E0\uACE0."
+  - choiceText: "\uCEA1\uCC98 \uB4F1 \uC99D\uAC70\uB97C \uD568\uAED8 \uB0A8\uAE30\uACE0,\\n\uC5C4\uB9C8\uC5D0\uAC8C \uC54C\uB9B0 \uB4A4 1332\xB7112\uC5D0 \uC2E0\uACE0\uD55C\uB2E4."
+    isCorrect: 1
+    wrongReason: 
+    hintText: 
     creditChange: 0
     balanceChange: 0
     mentalChange: 0
@@ -39,10 +39,10 @@ MonoBehaviour:
     balanceChange: 0
     mentalChange: 0
     favorabilityChange: 0
-  - choiceText: "\uCEA1\uCC98 \uB4F1 \uC99D\uAC70\uB97C \uD568\uAED8 \uB0A8\uAE30\uACE0, \uC5C4\uB9C8\uC5D0\uAC8C \uC54C\uB9B0 \uB4A4 1332\xB7112\uC5D0 \uC2E0\uACE0\uD55C\uB2E4."
-    isCorrect: 1
-    wrongReason: 
-    hintText: 
+  - choiceText: "\"\uB124\uAC00 \uC800\uC9C0\uB978 \uC77C\uC774\uB2C8 \uB124\uAC00 \uC54C\uC544\uC11C \uD574.\""
+    isCorrect: 0
+    wrongReason: "\uCCAD\uC18C\uB144 \uB300\uC0C1 \uACE0\uAE08\uB9AC \uB300\uB9AC\uC785\uAE08\uC740 \uBA85\uBC31\uD55C \uBD88\uBC95\uC0AC\uAE08\uC735 \uD53C\uD574\uC608\uC694. \uD63C\uC790 \uB450\uBA74 \uD611\uBC15\uC5D0 \uADF8\uB300\uB85C \uB178\uCD9C\uB3FC\uC694."
+    hintText: "\uC99D\uAC70 \u2192 \uBCF4\uD638\uC790 \u2192 \uC2E0\uACE0."
     creditChange: 0
     balanceChange: 0
     mentalChange: 0

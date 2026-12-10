@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Route_SeoYeon
   m_EditorClassIdentifier: Assembly-CSharp::RouteData
   routeName: SeoYeon
+  routeBgm: {fileID: 8300000, guid: 01d4f70ab45d8455db9192086bb32558, type: 3}
   initialCreditScore: 0
   initialBalance: 0
   initialMental: 0

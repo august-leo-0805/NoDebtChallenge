@@ -12,19 +12,17 @@ public class UIManager : MonoBehaviour
     public GameObject gameStartPanel;
     public GameObject routeSelectPanel;
     public GameObject gamePanel;
+    public GameObject choicePanel;
+    public GameObject statPanel;
     public GameObject feedbackPopupPanel;
     public GameObject endingPanel;
-
-    [Header("--- Route Choice UI ---")]
-    public Button doYoonRouteButton;
-    public Button seoYeonRouteButton;
 
     [Header("--- Main Game UI ---")]
     public Image bgImage;
     public Image characterImage;
     public Image propImage;
     public TextMeshProUGUI scenarioText;
-    public Button nextDialogueButton;
+    public GameObject scenarioPanel;
     public Transform choiceButtonContainer;
     public GameObject choiceButtonPrefab;
 
@@ -40,23 +38,27 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI favorabilityText;
 
     [Header("--- Wrong Reason Popup UI ---")]
-    public GameObject choicePanel;
     public GameObject reasonArea;
     public TextMeshProUGUI wrongReasonText;
-    public Button nextPageButton;
     public GameObject hintArea;
     public TextMeshProUGUI hintText;
-    public Button closePopupButton;
 
     [Header("--- Ending UI ---")]
     public TextMeshProUGUI endingTitleText;
-    public Button restartButton;
 
     [Header("Button UI")]
     public Button gameStartButton;
+    public Button doYoonRouteButton;
+    public Button seoYeonRouteButton;
+    public Button nextDialogueButton;
+    public Button nextPageButton;
+    public Button closePopupButton;
+    public Button goTitleButton;
+    public Button goSelectButton;
+    public Button restartButton;
     public Button gameQuitButton;
 
-    // 현재 턴의 데이터 및 문장 진행 상태 추적용
+    [Header("Turn Data")]
     TurnData currentTurnData;
     List<string> currentLines;
     int currentLineIndex = 0;
@@ -72,10 +74,13 @@ public class UIManager : MonoBehaviour
         gameStartButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.ReturnToRouteSelect(); });
         doYoonRouteButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.SelectDoYoonRoute(); });
         seoYeonRouteButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.SelectSeoYeonRoute(); });
+        nextDialogueButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); OnClickNextDialogue(); });
         nextPageButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); ShowHintText(); });
         closePopupButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); HideWrongFeedbackPopup(); });
-        restartButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.ReturnToRouteSelect(); });
-        nextDialogueButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); OnClickNextDialogue(); });
+        goTitleButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.ReturnToGameStart(); });
+        goSelectButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.ReturnToRouteSelect(); });
+        restartButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.ReStart(); });
+        gameQuitButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.GameQuit(); });
     }
 
     public void ShowGameStartPanel()
@@ -103,6 +108,7 @@ public class UIManager : MonoBehaviour
         gameStartPanel.SetActive(false);
         routeSelectPanel.SetActive(false);
         gamePanel.SetActive(true);
+        statPanel.SetActive(true);
         feedbackPopupPanel.SetActive(false);
         endingPanel.SetActive(false);
     }
@@ -125,6 +131,7 @@ public class UIManager : MonoBehaviour
 
         if (currentLines != null && currentLines.Count > 0)
         {
+            scenarioPanel.SetActive(true);
             scenarioText.gameObject.SetActive(true);
             ShowLineWithTyping(currentLines[0]);
             UpdateVisualsForLine(0); // 0번 인덱스에 맞춰 배경·캐릭터·프랍 출력
@@ -133,6 +140,7 @@ public class UIManager : MonoBehaviour
         else
         {
             StopTypingSafe();
+            scenarioPanel.SetActive(false);
             scenarioText.gameObject.SetActive(false);
             nextDialogueButton.gameObject.SetActive(false);
             UpdateVisualsForLine(0);
@@ -203,6 +211,7 @@ public class UIManager : MonoBehaviour
         currentLines = extraLines;
         currentLineIndex = 0;
 
+        scenarioPanel.SetActive(true);
         scenarioText.gameObject.SetActive(true);
         ShowLineWithTyping(currentLines[0]);
         nextDialogueButton.gameObject.SetActive(true);
@@ -236,6 +245,7 @@ public class UIManager : MonoBehaviour
             if (choiceButtonContainer.childCount > 0)
             {
                 scenarioText.gameObject.SetActive(false);
+                scenarioPanel.SetActive(true);
                 choicePanel.SetActive(true);
             }
             else
@@ -309,9 +319,12 @@ public class UIManager : MonoBehaviour
     {
         StopTypingSafe();
         choicePanel.SetActive(false);
+        statPanel.SetActive(false);
+        scenarioPanel.SetActive(false);
+        scenarioText.gameObject.SetActive(false);
         endingPanel.SetActive(true);
         string routeName = GameManager.Instance.currentRoute != null ? GameManager.Instance.currentRoute.routeName : "";
-        endingTitleText.text = $"TRUE ENDING\n\n<{routeName} 클리어!>";
+        endingTitleText.text = $"TRUE ENDING\n<{routeName} 클리어!>";
     }
 
     #region Text Typing

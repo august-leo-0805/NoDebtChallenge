@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Route_DoYoon
   m_EditorClassIdentifier: Assembly-CSharp::RouteData
   routeName: DoYoon
+  routeBgm: {fileID: 8300000, guid: c3e6c57b476d84b0d84deb11cf2e1099, type: 3}
   initialCreditScore: 0
   initialBalance: 0
   initialMental: 0

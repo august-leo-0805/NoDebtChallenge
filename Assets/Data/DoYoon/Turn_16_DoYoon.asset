@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a14eeae9635942808ca09f43fc59ba9, type: 3}
   m_Name: Turn_16_DoYoon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
-  turnNumber: 16
   bgImage:
   - {fileID: 6626047541875694615, guid: 26a294305072e44a8a5a6b280e0c5954, type: 3}
   characterSprite:
@@ -20,9 +19,18 @@ MonoBehaviour:
   - {fileID: 5159484780073779379, guid: 3a69fd745f60c4218a2e88022a241476, type: 3}
   propSprite: []
   scenarioLines:
-  - "\uC2E0\uC6A9\uC810\uC218 \uC571\uC744 \uC5F4\uC5C8\uB2E4. \uC9E7\uC740 \uC5F0\uCCB4 \uD754\uC801 \uB54C\uBB38\uC5D0 \uC810\uC218\uAC00 \uC608\uC804\uBCF4\uB2E4 \uB0AE\uB2E4."
-  - "[\uAD11\uACE0] \"\uC2E0\uC6A9\uC810\uC218 100\uC810 \uC62C\uB824\uB4DC\uB9BD\uB2C8\uB2E4! \uC218\uC218\uB8CC 30\uB9CC \uC6D0\"\n"
+  - "\uC2E0\uC6A9\uC810\uC218 \uC571\uC744 \uC5F4\uC5C8\uB2E4.\\n\uC9E7\uC740 \uC5F0\uCCB4 \uD754\uC801 \uB54C\uBB38\uC5D0 \uC810\uC218\uAC00 \uC608\uC804\uBCF4\uB2E4 \uB0AE\uB2E4."
+  - "[throw \uAD11\uACE0]\\n\uC2E0\uC6A9\uC810\uC218 100\uC810 \uC62C\uB824\uB4DC\uB9BD\uB2C8\uB2E4!\\n\uC218\uC218\uB8CC 30\uB9CC \uC6D0\n"
+  turnBgm: {fileID: 0}
   choices:
+  - choiceText: "\uC2E0\uACBD \uC4F0\uC9C0 \uC54A\uB294\uB2E4. \uC5B4\uCC28\uD53C \uC2DC\uAC04 \uC9C0\uB098\uBA74 \uC624\uB978\uB2E4."
+    isCorrect: 0
+    wrongReason: "\uC2DC\uAC04\uB3C4 \uC911\uC694\uD558\uC9C0\uB9CC, \uC131\uC2E4 \uB0A9\uBD80 \uAE30\uB85D\uC744 \uC801\uADF9\uC801\uC73C\uB85C \uC313\uC73C\uBA74 \uD68C\uBCF5\uC774 \uBE68\uB77C\uC9C8 \uC218 \uC788\uC5B4\uC694."
+    hintText: "\uACF5\uC9DC\uB85C \uD560 \uC218 \uC788\uB294 '\uAC00\uC0B0\uC810 \uC81C\uCD9C'\uC774 \uC788\uC5B4\uC694."
+    creditChange: 0
+    balanceChange: 0
+    mentalChange: 0
+    favorabilityChange: 0
   - choiceText: "\uC5C5\uCCB4\uC5D0 \uB9E1\uAE34\uB2E4. "
     isCorrect: 0
     wrongReason: "\uC2E0\uC6A9\uC810\uC218\uB294 \uB3C8\uC744 \uC8FC\uACE0 '\uC62C\uB824\uC8FC\uB294' \uAC8C \uC544\uB2C8\uC5D0\uC694. \uAC1C\uC778\uC774 \uBB34\uB8CC\uB85C \uD560 \uC218 \uC788\uB294 \uC77C\uC744 \uBE44\uC2F8\uAC8C \uD30C\uB294 \uC5C5\uCCB4\uC774\uAC70\uB098, \uBD88\uBC95 \uB300\uCD9C\uB85C \uC720\uC778\uD558\uB294 \uBBF8\uB07C\uC77C \uC218 \uC788\uC5B4\uC694."
@@ -35,14 +43,6 @@ MonoBehaviour:
     isCorrect: 1
     wrongReason: 
     hintText: 
-    creditChange: 0
-    balanceChange: 0
-    mentalChange: 0
-    favorabilityChange: 0
-  - choiceText: "\uC2E0\uACBD \uC4F0\uC9C0 \uC54A\uB294\uB2E4. \uC5B4\uCC28\uD53C \uC2DC\uAC04 \uC9C0\uB098\uBA74 \uC624\uB978\uB2E4."
-    isCorrect: 0
-    wrongReason: "\uC2DC\uAC04\uB3C4 \uC911\uC694\uD558\uC9C0\uB9CC, \uC131\uC2E4 \uB0A9\uBD80 \uAE30\uB85D\uC744 \uC801\uADF9\uC801\uC73C\uB85C \uC313\uC73C\uBA74 \uD68C\uBCF5\uC774 \uBE68\uB77C\uC9C8 \uC218 \uC788\uC5B4\uC694."
-    hintText: "\uACF5\uC9DC\uB85C \uD560 \uC218 \uC788\uB294 '\uAC00\uC0B0\uC810 \uC81C\uCD9C'\uC774 \uC788\uC5B4\uC694."
     creditChange: 0
     balanceChange: 0
     mentalChange: 0

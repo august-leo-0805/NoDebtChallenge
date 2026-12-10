@@ -12,28 +12,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a14eeae9635942808ca09f43fc59ba9, type: 3}
   m_Name: Turn_15_SeoYeon
   m_EditorClassIdentifier: Assembly-CSharp::TurnData
-  turnNumber: 0
   bgImage:
   - {fileID: 8197047826604361390, guid: af8f21ff4e0ba4df1911fc52590c5776, type: 3}
-  characterSprite: []
-  propSprite: []
+  characterSprite:
+  - {fileID: 3849621398174258019, guid: d071f3b2474f149e29eb3c3ceb27b0a2, type: 3}
+  - {fileID: 3849621398174258019, guid: d071f3b2474f149e29eb3c3ceb27b0a2, type: 3}
+  - {fileID: 3849621398174258019, guid: d071f3b2474f149e29eb3c3ceb27b0a2, type: 3}
+  propSprite:
+  - {fileID: -3079323516663605341, guid: adeb5b952a1bb481c8570b403165b403, type: 3}
   scenarioLines:
   - "\uACFC \uB3D9\uAE30\uAC00 \uC0C8 \uAC00\uBC29 \uC778\uC99D\uC0F7\uC744 \uC62C\uB838\uB2E4.\n"
   - "\uC11C\uC5F0\uC758 \uC190\uAC00\uB77D\uC774 \uC1FC\uD551 \uC571\uC73C\uB85C \uD5A5\uD55C\uB2E4."
   - "\"\uBB34\uC774\uC790 12\uAC1C\uC6D4\u2026\""
+  turnBgm: {fileID: 0}
   choices:
-  - choiceText: "\uC7A5\uBC14\uAD6C\uB2C8\uC5D0\uB9CC \uB123\uACE0 72\uC2DC\uAC04 \uAE30\uB2E4\uB9B0\uB2E4. \"\uC65C \uAC16\uACE0 \uC2F6\uC740\uC9C0\"\uB97C \uBA54\uBAA8\uC5D0 \uC801\uC5B4\uBCF8\uB2E4."
-    isCorrect: 1
-    wrongReason: 
-    hintText: 
-    creditChange: 0
-    balanceChange: 0
-    mentalChange: 0
-    favorabilityChange: 0
   - choiceText: "12\uAC1C\uC6D4 \uBB34\uC774\uC790\uB2C8\uAE4C \uC774\uBC88\uC5D4 \uAD1C\uCC2E\uB2E4."
     isCorrect: 0
     wrongReason: "\uC11C\uC5F0\uC758 \uCD9C\uBC1C\uC810\uC740 '\uAC16\uACE0 \uC2F6\uC740 \uB9C8\uC74C'\uC774 \uC544\uB2C8\uB77C \uB3C8\uC774 \uC5C6\uB294\uB370 \uC9C0\uAE08 \uB2F9\uC7A5 \uAC00\uC838\uC57C \uD55C\uB2E4\uB294 \uC870\uAE09\uD568\uC774\uC5C8\uC5B4\uC694. \uD560\uBD80\uC640 \uC0C8 \uCE74\uB4DC\uB294 \uADF8 \uC870\uAE09\uD568\uC744 \uB2E4\uC2DC \uCC44\uC6CC\uC8FC\uB294 \uB3C4\uAD6C\uC608\uC694."
     hintText: "\uC695\uAD6C\uC640 \uACB0\uC81C \uC0AC\uC774\uC5D0 \uC2DC\uAC04\uC744 \uB123\uC5B4 \uBCF4\uC138\uC694."
+    creditChange: 0
+    balanceChange: 0
+    mentalChange: 0
+    favorabilityChange: 0
+  - choiceText: "\uC7A5\uBC14\uAD6C\uB2C8\uC5D0\uB9CC \uB123\uACE0 72\uC2DC\uAC04 \uAE30\uB2E4\uB9B0\uB2E4.\\n\"\uC65C \uAC16\uACE0 \uC2F6\uC740\uC9C0\"\uB97C \uBA54\uBAA8\uC5D0 \uC801\uC5B4\uBCF8\uB2E4."
+    isCorrect: 1
+    wrongReason: 
+    hintText: 
     creditChange: 0
     balanceChange: 0
     mentalChange: 0
