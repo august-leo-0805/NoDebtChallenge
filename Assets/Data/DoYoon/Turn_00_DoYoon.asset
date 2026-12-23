@@ -43,6 +43,35 @@ MonoBehaviour:
   - "\uC219\uC18C\xB7\uB80C\uD130\uCE74 64\uB9CC \uC6D0\uC744 \"\uB098\uC911\uC5D0 N\uBE75\uD558\uC790\"\uBA70 \uD63C\uC790 \uACB0\uC81C\uD588\uB2E4.\\n\uB3CC\uB824\uBC1B\uC740 \uAC74 16\uB9CC \uC6D0\uBFD0."
   - "\uC220\uC790\uB9AC \uACC4\uC0B0\uB3C4 \"\uD3EC\uC778\uD2B8 \uC313\uC774\uB2C8\uAE4C\"\uB77C\uBA70 \uB298 \uB3C4\uC724\uC758 \uCE74\uB4DC\uC600\uB2E4."
   - "\uADF8\uB9AC\uACE0 3\uC6D4, \uCCAB '\uC9C4\uC9DC' \uBA85\uC138\uC11C\uAC00 \uB3C4\uCC29\uD588\uB2E4."
+  lineStatChanges:
+  - creditChange: 0
+    balanceChange: 0
+    mentalChange: 0
+    favorabilityChange: 0
+  - creditChange: 0
+    balanceChange: -20000
+    mentalChange: 0
+    favorabilityChange: 0
+  - creditChange: 0
+    balanceChange: -140000
+    mentalChange: 0
+    favorabilityChange: 0
+  - creditChange: 0
+    balanceChange: 0
+    mentalChange: 0
+    favorabilityChange: 0
+  - creditChange: 0
+    balanceChange: -480000
+    mentalChange: 0
+    favorabilityChange: 0
+  - creditChange: 0
+    balanceChange: -20000
+    mentalChange: 0
+    favorabilityChange: 0
+  - creditChange: 0
+    balanceChange: 0
+    mentalChange: 0
+    favorabilityChange: 0
   turnBgm: {fileID: 0}
   choices: []
   aftermathLines: []

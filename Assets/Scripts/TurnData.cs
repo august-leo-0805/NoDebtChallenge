@@ -1,6 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[System.Serializable]
+public class LineStatChange
+{
+    public int creditChange;
+    public int balanceChange;
+    public int mentalChange;
+    public int favorabilityChange;
+}
+
 [CreateAssetMenu(fileName = "NewTurnData", menuName = "NoDebt/Turn Data")]
 public class TurnData : ScriptableObject
 {
@@ -12,6 +21,8 @@ public class TurnData : ScriptableObject
     [Header("Scenario")]
     [TextArea(2, 5)]
     public List<string> scenarioLines;
+
+    public List<LineStatChange> lineStatChanges;
 
     [Header("BGM")]
     public AudioClip turnBgm;

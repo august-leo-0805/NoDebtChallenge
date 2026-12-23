@@ -25,16 +25,9 @@ MonoBehaviour:
   - "\uB2E8\uD1A1\uBC29\uC5D0 \uB9D0\uD558\uB824\uB2C8 \uC5B4\uC0C9\uD558\uB2E4."
   - "\"\uCABC\uC794\uD574 \uBCF4\uC774\uBA74 \uC5B4\uCA4C\uC9C0\u2026\""
   - "[X\uD1A1: \uC815\uD558\uC724]\\n\uADF8\uAC70 \uB124 \uB3C8\uC774\uC796\uC544.\\n\uB124 \uCE74\uB4DC\uAC12\uC5D0 \uB4E4\uC5B4\uAC00 \uC788\uB294 \uB3C8."
+  lineStatChanges: []
   turnBgm: {fileID: 0}
   choices:
-  - choiceText: "\uB2E8\uD1A1\uBC29\uC5D0 \uD56D\uBAA9\uBCC4 \uC815\uC0B0\uD45C\uC640 \uC1A1\uAE08 \uB9C1\uD06C\uB97C \uC62C\uB9AC\uACE0 \uAE30\uD55C\uC744 \uC815\uD574 \uC694\uCCAD\uD55C\uB2E4."
-    isCorrect: 1
-    wrongReason: 
-    hintText: 
-    creditChange: 0
-    balanceChange: 0
-    mentalChange: 0
-    favorabilityChange: 0
   - choiceText: "\uAD1C\uD788 \uBD84\uC704\uAE30 \uAE68\uAE30 \uC2EB\uC73C\uB2C8 \uADF8\uB0E5 \uB118\uC5B4\uAC04\uB2E4."
     isCorrect: 0
     wrongReason: "\uCE5C\uAD6C \uACB0\uC81C\uB97C \uB300\uC2E0 \uD574\uC8FC\uB294 \uAC74 \uC0AC\uC2E4\uC0C1 '\uBB34\uC774\uC790 \uB300\uCD9C'\uC774\uC5D0\uC694. \uBABB \uBC1B\uC740 \uB3C8\uC740 \uADF8\uB300\uB85C \uB3C4\uC724\uC758 \uCE74\uB4DC\uBE5A\uC774 \uB429\uB2C8\uB2E4."
@@ -49,6 +42,14 @@ MonoBehaviour:
     hintText: "\uC815\uC0B0\uD45C + \uC1A1\uAE08 \uB9C1\uD06C + \uAE30\uD55C, \uC774 \uC138 \uAC00\uC9C0\uBA74 \uCDA9\uBD84\uD574\uC694."
     creditChange: 0
     balanceChange: 0
+    mentalChange: 0
+    favorabilityChange: 0
+  - choiceText: "\uB2E8\uD1A1\uBC29\uC5D0 \uD56D\uBAA9\uBCC4 \uC815\uC0B0\uD45C\uC640 \uC1A1\uAE08 \uB9C1\uD06C\uB97C \uC62C\uB9AC\uACE0 \uAE30\uD55C\uC744 \uC815\uD574 \uC694\uCCAD\uD55C\uB2E4."
+    isCorrect: 1
+    wrongReason: 
+    hintText: 
+    creditChange: 0
+    balanceChange: 320000
     mentalChange: 0
     favorabilityChange: 0
   aftermathLines:

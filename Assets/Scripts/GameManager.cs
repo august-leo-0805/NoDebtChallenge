@@ -157,4 +157,15 @@ public class GameManager : MonoBehaviour
         currentTurnIndex++;
         LoadTurn(currentTurnIndex);
     }
+
+    public void ApplyLineStatChange(LineStatChange change)
+    {
+        creditScore += change.creditChange;
+        balance += change.balanceChange;
+        mental += change.mentalChange;
+        favorability += change.favorabilityChange;
+
+        UIManager.Instance.UpdateStatUI();
+    }
+
 }

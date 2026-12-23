@@ -16,6 +16,7 @@ public class UIManager : MonoBehaviour
     public GameObject statPanel;
     public GameObject feedbackPopupPanel;
     public GameObject endingPanel;
+    public GameObject soundSettingPanel;
 
     [Header("--- Main Game UI ---")]
     public Image bgImage;
@@ -45,6 +46,13 @@ public class UIManager : MonoBehaviour
 
     [Header("--- Ending UI ---")]
     public TextMeshProUGUI endingTitleText;
+
+    [Header("--- Sound Setting UI ---")]
+    public Button openSoundSettingButton;
+    public Button closeSoundSettingButton;
+    public Slider masterVolumeSlider;
+    public Slider bgmVolumeSlider;
+    public Slider sfxVolumeSlider;
 
     [Header("Button UI")]
     public Button gameStartButton;
@@ -81,6 +89,17 @@ public class UIManager : MonoBehaviour
         goSelectButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.ReturnToRouteSelect(); });
         restartButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.ReStart(); });
         gameQuitButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); GameManager.Instance.GameQuit(); });
+        openSoundSettingButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); ToggleSoundSettingPanel(); });
+        closeSoundSettingButton.onClick.AddListener(() => { AudioManager.Instance.PlayDefaultClick(); soundSettingPanel.SetActive(false); openSoundSettingButton.gameObject.SetActive(true); });
+
+        masterVolumeSlider.value = AudioManager.Instance.masterVolume;
+        masterVolumeSlider.onValueChanged.AddListener(AudioManager.Instance.SetMasterVolume);
+        bgmVolumeSlider.value = AudioManager.Instance.bgmVolume;
+        bgmVolumeSlider.onValueChanged.AddListener(AudioManager.Instance.SetBgmVolume);
+        sfxVolumeSlider.value = AudioManager.Instance.sfxVolume;
+        sfxVolumeSlider.onValueChanged.AddListener(AudioManager.Instance.SetSfxVolume);
+
+        soundSettingPanel.SetActive(false);
     }
 
     public void ShowGameStartPanel()
@@ -200,6 +219,12 @@ public class UIManager : MonoBehaviour
                 propImage.gameObject.SetActive(false);
             }
         }
+
+        if (currentTurnData.lineStatChanges != null && index < currentTurnData.lineStatChanges.Count)
+        {
+            GameManager.Instance.ApplyLineStatChange(currentTurnData.lineStatChanges[index]);
+        }
+
     }
 
     // 정답 후 '추가 텍스트(aftermathLines)' 재생
@@ -325,6 +350,13 @@ public class UIManager : MonoBehaviour
         endingPanel.SetActive(true);
         string routeName = GameManager.Instance.currentRoute != null ? GameManager.Instance.currentRoute.routeName : "";
         endingTitleText.text = $"TRUE ENDING\n<{routeName} 클리어!>";
+    }
+
+    public void ToggleSoundSettingPanel()
+    {
+        bool isOpen = !soundSettingPanel.activeSelf;
+        soundSettingPanel.SetActive(isOpen);
+        openSoundSettingButton.gameObject.SetActive(!isOpen);
     }
 
     #region Text Typing

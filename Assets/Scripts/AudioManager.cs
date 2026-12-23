@@ -18,13 +18,56 @@ public class AudioManager : MonoBehaviour
     [Header("--- 기본 배경음악 ---")]
     public AudioClip titleBgm;          // 타이틀 & 루트 선택 창 BGM
 
+    [Header("--- 현재 볼륨 (0.0 ~ 1.0) ---")]
+    [Range(0f, 1f)] public float masterVolume = 1f;
+    [Range(0f, 1f)] public float bgmVolume = 0.6f;
+    [Range(0f, 1f)] public float sfxVolume = 0.8f;
+
+    const string MASTER_KEY = "MasterVolume";
+    const string BGM_KEY = "BgmVolume";
+    const string SFX_KEY = "SfxVolume";
+
     void Awake()
     {
         if (Instance == null) { Instance = this; }
         else { Destroy(gameObject); }
+
+        masterVolume = PlayerPrefs.GetFloat(MASTER_KEY, masterVolume);
+        bgmVolume = PlayerPrefs.GetFloat(BGM_KEY, bgmVolume);
+        sfxVolume = PlayerPrefs.GetFloat(SFX_KEY, sfxVolume);
+        ApplyVolumes();
     }
 
-    // 배경음악 재생 (이미 같은 곡이 나오고 있으면 처음부터 다시 틀지 않음)
+    public void SetMasterVolume(float value)
+    {
+        masterVolume = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(MASTER_KEY, masterVolume);
+        ApplyVolumes();
+    }
+
+    public void SetBgmVolume(float value)
+    {
+        bgmVolume = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(BGM_KEY, bgmVolume);
+        ApplyVolumes();
+    }
+
+    public void SetSfxVolume(float value)
+    {
+        sfxVolume = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(SFX_KEY, sfxVolume);
+        ApplyVolumes();
+    }
+
+    void ApplyVolumes()
+    {
+        bgmSource.volume = masterVolume * bgmVolume;
+
+        sfxSource.volume = masterVolume * sfxVolume;
+
+        typingSource.volume = masterVolume * sfxVolume * 0.6f;
+    }
+
     public void PlayBGM(AudioClip clip)
     {
         if (bgmSource == null || clip == null) { return; }
@@ -35,7 +78,6 @@ public class AudioManager : MonoBehaviour
         bgmSource.Play();
     }
 
-    // 효과음 재생 헬퍼 함수
     public void PlayDefaultClick() => PlaySFX(defaultClickSfx);
     public void PlayCorrect() => PlaySFX(correctChoiceSfx);
     public void PlayWrong() => PlaySFX(wrongChoiceSfx);
@@ -48,7 +90,6 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // 타이핑 루프 시작
     public void StartTypingLoop()
     {
         if (typingSource != null && typingSfx != null && !typingSource.isPlaying)
@@ -59,7 +100,6 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // 타이핑 루프 정지
     public void StopTypingLoop()
     {
         if (typingSource != null && typingSource.isPlaying)
